@@ -1,59 +1,28 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package com.mycompany.tuan_10;
 
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Scanner;
 
-/**
- *
- * @author Alxer
- */
 public class Tuan_10 {
 
     public static void main(String[] args) {
-        static ArrayList<Shape> list = new ArrayList<>();
-        
-        public void addShape(Shape s)
-        {
-            list.add(s);
+        Scanner sc = new Scanner(System.in);
+        ArrayList<Sach> dsSach = new ArrayList<>();
+
+        // Thêm dữ liệu mẫu vào danh sách sách của thư viện
+        // SachGiaoKhoa(maSach, ngayNhap, donGia, soLuong, nhaXuatBan, tinhTrang)
+        dsSach.add(new SachGiaoKhoa("001", "12-10-2025", 20000, 10, "NXB Giao Duc", "Moi"));
+        dsSach.add(new SachGiaoKhoa("002", "15-10-2025", 20000, 5, "NXB Giao Duc", "Cu"));
+
+        // SachThamKhao(maSach, ngayNhap, donGia, soLuong, nhaXuatBan, thue)
+        dsSach.add(new SachThamKhao("003", "20-10-2025", 50000, 4, "NXB Tre", 15000));
+
+        // Tính tổng tiền của tất cả các cuốn sách trong thư viện
+        double tongTien = 0;
+        for (Sach s : dsSach) {
+            tongTien += s.tinhThanhTien();
         }
-        
-        public void displayAll()
-        {
-            if (list.isEmpty()) {
-                System.out.println("Danh sách hình học đang trống.");
-                return;
-            }
-            System.out.println("=== DANH SÁCH CÁC HÌNH HỌC ===");
-            for (Shape s : list)
-            {
-                System.out.println(s.toString() + " -> Diện tích: " + s.getArea());
-            }
-        }
-        
-        public double calculateTotalArea() {
-            double totalArea = 0;
-            for (Shape s : list) {
-                totalArea += s.getArea();
-            }
-            return totalArea;
-        }
-        
-        
-        Shape hinhVuong = new Rectangle("Red", 10, 15);
-        Shape tamGiac = new Triangle("Yellow", 4, 5);
-        
-        
-        double areaRec = hinhVuong.getArea();
-        double areaTri = tamGiac.getArea();
-        
-        System.out.println("Dien tich hinh vuong la: " + areaRec);
-        System.out.println("Dien tich tam giac la: " + areaTri);
-        
-        hinhVuong.xuat();
-        tamGiac.xuat();
+
+        System.out.printf("Tong tien tat ca cac cuon sach trong thu vien: %,.0f VND\n", tongTien);
     }
 }
